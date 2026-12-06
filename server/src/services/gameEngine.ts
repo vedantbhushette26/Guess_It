@@ -8,7 +8,14 @@ export function attachGameEngine(
   feed: RecordedFeed,
   roomService: RoomService
 ): () => void {
-  return feed.onTick(async (event) => {
+  // Strict sequential queue ensures over_completed (settlement + leaderboard update)
+  // always finishes completely before over_break_started opens the next over's question,
+  // preventing SQLite concurrent write conflicts.
+  let queue: Promise<void> = Promise.resolve();
+
+  const handleEvent = async (
+    event: Parameters<Parameters<RecordedFeed['onTick']>[0]>[0]
+  ) => {
     try {
       if (event.kind === 'over_break_started') {
         const activeRooms = await prisma.room.findMany({
@@ -96,5 +103,9 @@ export function attachGameEngine(
     } catch (err) {
       console.error('[GameEngine] Error handling feed event:', err);
     }
+  };
+
+  return feed.onTick((event) => {
+    queue = queue.then(() => handleEvent(event));
   });
 }

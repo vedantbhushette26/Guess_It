@@ -122,30 +122,72 @@ export function QuestionCard({ question, balance, onPredict, onPass }: QuestionC
         </h3>
 
         {myPred ? (
-          <div className="mt-4 rounded-xs border-2 border-dotted border-[#3D6B4F] bg-[#E7DDCE] p-3.5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-5 w-5 text-[#3D6B4F] shrink-0" />
-              <div className="text-sm text-[#403A36]">
+          question.status === 'settled' && question.correctOption ? (
+            <div
+              className={`mt-4 rounded-xs border-2 p-3.5 flex flex-wrap items-center justify-between gap-3 ${
+                myPred.passed
+                  ? 'border-[#B6A58F] bg-[#EFE7DA]'
+                  : myPred.isCorrect
+                  ? 'border-[#3D6B4F] bg-[#E8EFE9]'
+                  : 'border-[#9E3328] bg-[#F4E6E4]'
+              }`}
+            >
+              <div className="space-y-0.5 text-sm text-[#403A36]">
                 {myPred.passed ? (
-                  <span className="font-semibold">You passed on this question.</span>
+                  <p className="font-bold text-[#6B5B50]">
+                    You passed • Outcome: {question.correctOption}
+                  </p>
+                ) : myPred.isCorrect ? (
+                  <>
+                    <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-[#3D6B4F]">
+                      ✓ Right Prediction! Outcome: {question.correctOption}
+                    </p>
+                    <p className="font-mono-num text-xs font-bold text-[#3D6B4F]">
+                      Your call: {myPred.choice} ({myPred.stake} pts) → +{myPred.payout ?? 0} pts
+                      awarded
+                    </p>
+                  </>
                 ) : (
                   <>
-                    <span>Your call: </span>
-                    <span className="font-bold text-[#403631]">{myPred.choice}</span>
-                    <span className="mx-1.5 text-[#6B5B50]">•</span>
-                    <span className="font-mono-num font-bold text-[#403631]">
-                      {myPred.stake} pts
-                    </span>
+                    <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-[#9E3328]">
+                      ✕ Wrong Prediction • Outcome: {question.correctOption}
+                    </p>
+                    <p className="font-mono-num text-xs font-bold text-[#9E3328]">
+                      Your call: {myPred.choice} • -{myPred.stake} pts
+                    </p>
                   </>
                 )}
               </div>
-            </div>
-            {question.correctOption && (
               <span className="rounded-xs bg-[#403631] px-2.5 py-1 font-heading text-xs font-bold text-[#F8F3EA]">
                 Result: {question.correctOption}
               </span>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="mt-4 rounded-xs border-2 border-dotted border-[#3D6B4F] bg-[#E7DDCE] p-3.5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-5 w-5 text-[#3D6B4F] shrink-0" />
+                <div className="text-sm text-[#403A36]">
+                  {myPred.passed ? (
+                    <span className="font-semibold">You passed on this question.</span>
+                  ) : (
+                    <>
+                      <span>Your call: </span>
+                      <span className="font-bold text-[#403631]">{myPred.choice}</span>
+                      <span className="mx-1.5 text-[#6B5B50]">•</span>
+                      <span className="font-mono-num font-bold text-[#403631]">
+                        {myPred.stake} pts
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+              {question.correctOption && (
+                <span className="rounded-xs bg-[#403631] px-2.5 py-1 font-heading text-xs font-bold text-[#F8F3EA]">
+                  Result: {question.correctOption}
+                </span>
+              )}
+            </div>
+          )
         ) : isLocked ? (
           <div className="mt-4 rounded-xs border border-[#B6A58F] bg-[#EFE7DA] p-3.5 text-sm text-[#6B5B50]">
             Predictions are locked for this over. Watching the balls play out!

@@ -634,11 +634,11 @@ export function RoomPage() {
                               </span>
                             ) : pred.isCorrect ? (
                               <span className="rounded-xs bg-[#3D6B4F] px-2 py-0.5 font-mono-num text-[11px] font-bold text-[#F8F3EA]">
-                                +{pred.payout ?? 0} pts won
+                                ✓ Right (+{pred.payout ?? 0} pts)
                               </span>
                             ) : (
                               <span className="rounded-xs bg-[#9E3328] px-2 py-0.5 font-mono-num text-[11px] font-bold text-[#F8F3EA]">
-                                -{pred.stake} pts
+                                ✕ Wrong (-{pred.stake} pts)
                               </span>
                             )
                           ) : (
