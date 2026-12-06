@@ -150,9 +150,23 @@ export function RoomPage() {
       socket.emit('heartbeat', { code, timestamp: Date.now() });
     }, 15000);
 
+    // Safety sync every 5s so balances, leaderboard, and settled results stay in sync
+    // even if a WebSocket frame is delayed or reconnecting.
+    const syncTimer = setInterval(() => {
+      api
+        .getRoomState(code, activeSession.token)
+        .then((res) => {
+          if (mounted) setRoom(res.room);
+        })
+        .catch(() => {
+          // Ignore transient polling errors
+        });
+    }, 5000);
+
     return () => {
       mounted = false;
       clearInterval(hb);
+      clearInterval(syncTimer);
       socket.off('connect', joinChannel);
       socket.off('disconnect');
       socket.off('player_joined');
@@ -196,7 +210,12 @@ export function RoomPage() {
     if (!room) return [];
     const openOrLocked = room.questions.filter((q) => q.status !== 'settled');
     if (openOrLocked.length > 0) return openOrLocked;
-    return room.questions.slice(-2);
+    return room.questions.slice(-1);
+  }, [room]);
+
+  const settledQuestions = useMemo(() => {
+    if (!room) return [];
+    return room.questions.filter((q) => q.status === 'settled').slice().reverse();
   }, [room]);
 
   async function handleCopyCode() {
@@ -586,6 +605,57 @@ export function RoomPage() {
                   }}
                 />
               ))
+            )}
+
+            {settledQuestions.length > 0 && (
+              <section
+                aria-label="Settled predictions"
+                className="retro-kraft-panel rounded-sm border border-[#B6A58F] p-4"
+              >
+                <h2 className="font-heading text-xs font-extrabold uppercase tracking-[0.08em] text-[#403631] pb-2 mb-3 border-b border-dotted border-[#403631]/30">
+                  Recent Over Results
+                </h2>
+                <ul className="space-y-2.5">
+                  {settledQuestions.map((q) => {
+                    const pred = q.myPrediction;
+                    return (
+                      <li
+                        key={q.id}
+                        className="rounded-xs border border-[#B6A58F] bg-[#F5F0E8] p-3 text-xs"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-heading font-extrabold uppercase text-[#403631]">
+                            Over {q.overIndex + 1} • Outcome: {q.correctOption}
+                          </span>
+                          {pred ? (
+                            pred.passed ? (
+                              <span className="rounded-xs bg-[#E7DDCE] px-2 py-0.5 font-heading text-[10px] font-bold uppercase text-[#6B5B50]">
+                                Passed
+                              </span>
+                            ) : pred.isCorrect ? (
+                              <span className="rounded-xs bg-[#3D6B4F] px-2 py-0.5 font-mono-num text-[11px] font-bold text-[#F8F3EA]">
+                                +{pred.payout ?? 0} pts won
+                              </span>
+                            ) : (
+                              <span className="rounded-xs bg-[#9E3328] px-2 py-0.5 font-mono-num text-[11px] font-bold text-[#F8F3EA]">
+                                -{pred.stake} pts
+                              </span>
+                            )
+                          ) : (
+                            <span className="text-[#6B5B50]">No call made</span>
+                          )}
+                        </div>
+                        <p className="mt-1 font-semibold text-[#403A36]">{q.prompt}</p>
+                        {pred && !pred.passed && (
+                          <p className="mt-0.5 text-[11px] text-[#6B5B50]">
+                            Your call: <strong className="text-[#403631]">{pred.choice}</strong> ({pred.stake} pts)
+                          </p>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             )}
           </div>
 
