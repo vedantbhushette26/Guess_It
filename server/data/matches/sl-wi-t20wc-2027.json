@@ -1,0 +1,17 @@
+{
+  "id": "sl-wi-t20wc-2027",
+  "title": "Sri Lanka vs West Indies, T20 World Cup 2027",
+  "teams": ["Sri Lanka", "West Indies"],
+  "teamCodes": ["SL", "WI"],
+  "venue": "R. Premadasa Stadium, Colombo",
+  "format": "T20I",
+  "tournament": "T20 World Cup 2027",
+  "status": "upcoming",
+  "startTime": "2027-02-18T14:00:00.000Z",
+  "isDemo": true,
+  "demoLabel": "Demonstration Data — Upcoming Fixture",
+  "totalOvers": 6,
+  "openingBatters": ["Pathum Nissanka", "Kusal Mendis"],
+  "openingBowler": "Alzarri Joseph",
+  "balls": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "sa-nz-ct-2027",
+  "title": "South Africa vs New Zealand, Champions Clash",
+  "teams": ["South Africa", "New Zealand"],
+  "teamCodes": ["SA", "NZ"],
+  "venue": "Newlands Cricket Ground, Cape Town",
+  "format": "T20I",
+  "tournament": "Champions Clash 2027",
+  "status": "completed",
+  "startTime": "2027-02-10T14:00:00.000Z",
+  "isDemo": true,
+  "demoLabel": "Demonstration Data — Completed Match Archive",
+  "totalOvers": 2,
+  "openingBatters": ["Quinton de Kock", "Aiden Markram"],
+  "openingBowler": "Trent Boult",
+  "balls": [
+    { "index": 0, "innings": 1, "over": 0, "ball": 1, "batter": "Quinton de Kock", "bowler": "Trent Boult", "runs": 4, "extras": 0, "boundary": 4, "wicket": false, "timestamp": "2027-02-10T14:00:03.000Z" },
+    { "index": 1, "innings": 1, "over": 0, "ball": 2, "batter": "Quinton de Kock", "bowler": "Trent Boult", "runs": 1, "extras": 0, "boundary": null, "wicket": false, "timestamp": "2027-02-10T14:00:06.000Z" },
+    { "index": 2, "innings": 1, "over": 0, "ball": 3, "batter": "Aiden Markram", "bowler": "Trent Boult", "runs": 6, "extras": 0, "boundary": 6, "wicket": false, "timestamp": "2027-02-10T14:00:09.000Z" },
+    { "index": 3, "innings": 1, "over": 0, "ball": 4, "batter": "Aiden Markram", "bowler": "Trent Boult", "runs": 0, "extras": 0, "boundary": null, "wicket": false, "timestamp": "2027-02-10T14:00:12.000Z" },
+    { "index": 4, "innings": 1, "over": 0, "ball": 5, "batter": "Aiden Markram", "bowler": "Trent Boult", "runs": 2, "extras": 0, "boundary": null, "wicket": false, "timestamp": "2027-02-10T14:00:15.000Z" },
+    { "index": 5, "innings": 1, "over": 0, "ball": 6, "batter": "Aiden Markram", "bowler": "Trent Boult", "runs": 1, "extras": 0, "boundary": null, "wicket": false, "timestamp": "2027-02-10T14:00:18.000Z" },
+
+    { "index": 6, "innings": 1, "over": 1, "ball": 1, "batter": "Aiden Markram", "bowler": "Lockie Ferguson", "runs": 0, "extras": 0, "boundary": null, "wicket": true, "timestamp": "2027-02-10T14:01:03.000Z" },
+    { "index": 7, "innings": 1, "over": 1, "ball": 2, "batter": "Heinrich Klaasen", "bowler": "Lockie Ferguson", "runs": 6, "extras": 0, "boundary": 6, "wicket": false, "timestamp": "2027-02-10T14:01:06.000Z" },
+    { "index": 8, "innings": 1, "over": 1, "ball": 3, "batter": "Heinrich Klaasen", "bowler": "Lockie Ferguson", "runs": 4, "extras": 0, "boundary": 4, "wicket": false, "timestamp": "2027-02-10T14:01:09.000Z" },
+    { "index": 9, "innings": 1, "over": 1, "ball": 4, "batter": "Heinrich Klaasen", "bowler": "Lockie Ferguson", "runs": 1, "extras": 0, "boundary": null, "wicket": false, "timestamp": "2027-02-10T14:01:12.000Z" },
+    { "index": 10, "innings": 1, "over": 1, "ball": 5, "batter": "Quinton de Kock", "bowler": "Lockie Ferguson", "runs": 2, "extras": 0, "boundary": null, "wicket": false, "timestamp": "2027-02-10T14:01:15.000Z" },
+    { "index": 11, "innings": 1, "over": 1, "ball": 6, "batter": "Quinton de Kock", "bowler": "Lockie Ferguson", "runs": 4, "extras": 0, "boundary": 4, "wicket": false, "timestamp": "2027-02-10T14:01:18.000Z" }
+  ]
+}
