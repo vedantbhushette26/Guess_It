@@ -35,7 +35,7 @@ export const roomMilestoneSchema = z.enum(MILESTONE_IDS, {
 export const createRoomSchema = z.object({
   matchId: matchIdSchema,
   hostName: displayNameSchema,
-  milestone: roomMilestoneSchema,
+  milestone: roomMilestoneSchema.optional(),
 });
 
 export const joinRoomSchema = z.object({

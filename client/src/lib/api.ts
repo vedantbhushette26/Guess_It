@@ -36,10 +36,10 @@ export const api = {
     return request(`/matches/${encodeURIComponent(matchId)}/overview`);
   },
 
-  createRoom(matchId: string, hostName: string, milestone: string): Promise<CreateRoomResponse> {
+  createRoom(matchId: string, hostName: string): Promise<CreateRoomResponse> {
     return request('/rooms', {
       method: 'POST',
-      body: JSON.stringify({ matchId, hostName, milestone }),
+      body: JSON.stringify({ matchId, hostName }),
     });
   },
 

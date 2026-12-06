@@ -195,7 +195,11 @@ export class RecordedFeed implements MatchFeed {
    * Resets a live match replay clock to the start of over 0 (for demo convenience when
    * a new room starts on a finished replay or wants a fresh start).
    */
-  resetReplay(matchId: string, now = Date.now()): ReplayClockState | null {
+  resetReplay(
+    matchId: string,
+    now = Date.now(),
+    emitBreakEvent = true
+  ): ReplayClockState | null {
     const match = this.matches.get(matchId);
     if (!match || match.balls.length === 0) return null;
 
@@ -209,14 +213,16 @@ export class RecordedFeed implements MatchFeed {
       startedAtMs: now,
     };
     this.clocks.set(matchId, clock);
-    const inningsState = computeInningsState(match, [], 0);
-    this.emit({
-      matchId,
-      kind: 'over_break_started',
-      overIndex: 0,
-      inningsState,
-      nextBallAtMs: clock.nextBallAtMs,
-    });
+    if (emitBreakEvent) {
+      const inningsState = computeInningsState(match, [], 0);
+      this.emit({
+        matchId,
+        kind: 'over_break_started',
+        overIndex: 0,
+        inningsState,
+        nextBallAtMs: clock.nextBallAtMs,
+      });
+    }
     return clock;
   }
 

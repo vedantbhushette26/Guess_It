@@ -13,6 +13,7 @@ export function AppRoutes() {
       <Route path="/" element={<SplashPage />} />
       <Route path="/matches" element={<MatchPickerPage />} />
       <Route path="/matches/:id" element={<MatchOverviewPage />} />
+      <Route path="/create" element={<CreateRoomPage />} />
       <Route path="/matches/:id/create" element={<CreateRoomPage />} />
       <Route path="/join" element={<JoinRoomPage />} />
       <Route path="/room/:code" element={<RoomPage />} />

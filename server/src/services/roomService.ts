@@ -122,7 +122,7 @@ export function toQuestionPublic(
 export class RoomService {
   constructor(private readonly feed: RecordedFeed) {}
 
-  async createRoom(matchId: string, hostName: string, milestone: string) {
+  async createRoom(matchId: string, hostName: string, milestone = 'FULL_MATCH_RUN') {
     const match = this.feed.getMatch(matchId);
     if (!match) {
       throw new AppError(404, 'Match not found');
@@ -420,12 +420,13 @@ export class RoomService {
     });
 
     // If no other active rooms are watching this match (or replay already finished),
-    // start a fresh server-clock replay from Over 0 so players experience the full match.
+    // start a fresh server-clock replay from Over 0 without emitting a competing
+    // over_break_started event (startRoom opens Over 0 questions directly below).
     const currentClock = this.feed.getClockState(started.room.matchId);
     const didReset =
       started.otherActiveCount === 0 || !currentClock || currentClock.isComplete;
     if (didReset) {
-      this.feed.resetReplay(started.room.matchId);
+      this.feed.resetReplay(started.room.matchId, Date.now(), false);
     }
 
     // Open questions for the current over if we didn't just reset (resetReplay emits

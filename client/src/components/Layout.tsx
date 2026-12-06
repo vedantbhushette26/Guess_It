@@ -14,7 +14,7 @@ interface LayoutProps {
 const NAV_ITEMS = [
   { label: 'Matches', to: '/matches' },
   { label: 'Featured', to: '/matches/ind-pak-t20wc-2027' },
-  { label: 'Create', to: '/matches/ind-pak-t20wc-2027/create' },
+  { label: 'Create', to: '/create' },
   { label: 'Join Room', to: '/join' },
   { label: 'Intro', to: '/' },
 ];
@@ -54,6 +54,9 @@ export function Layout({ children, rightSlot, hideHeader = false }: LayoutProps)
                 const isActive =
                   item.to === '/'
                     ? location.pathname === '/'
+                    : item.to === '/create'
+                    ? location.pathname === '/create' ||
+                      location.pathname.endsWith('/create')
                     : location.pathname === item.to ||
                       (item.to === '/matches' &&
                         location.pathname.startsWith('/room/'));
