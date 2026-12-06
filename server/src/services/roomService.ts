@@ -422,11 +422,14 @@ export class RoomService {
     // If no other active rooms are watching this match (or replay already finished),
     // start a fresh server-clock replay from Over 0 so players experience the full match.
     const currentClock = this.feed.getClockState(started.room.matchId);
-    if (started.otherActiveCount === 0 || !currentClock || currentClock.isComplete) {
+    const didReset =
+      started.otherActiveCount === 0 || !currentClock || currentClock.isComplete;
+    if (didReset) {
       this.feed.resetReplay(started.room.matchId);
     }
 
-    // Ensure questions exist for the current over if we are in an over break
+    // Open questions for the current over if we didn't just reset (resetReplay emits
+    // over_break_started which opens them via GameEngine) or if none exist yet.
     const clock = this.feed.getClockState(started.room.matchId);
     const feedState = this.feed.getLatestState(started.room.matchId, -1);
     let openedQuestions: QuestionPublic[] = [];
@@ -472,23 +475,29 @@ export class RoomService {
 
       const created: QuestionPublic[] = [];
       for (const spec of specs) {
-        const q = await tx.question.create({
-          data: {
-            roomId,
-            overIndex: spec.overIndex,
-            type: spec.type,
-            prompt: spec.prompt,
-            optionsJson: JSON.stringify(spec.options),
-            multiplier: spec.multiplier,
-            targetBatter: spec.targetBatter,
-            targetBowler: spec.targetBowler,
-            status: 'open',
-            triggerBallIndex: spec.triggerBallIndex,
-            opensAt: spec.opensAt,
-            locksAt: spec.locksAt,
-          },
-        });
-        created.push(toQuestionPublic(q));
+        try {
+          const q = await tx.question.create({
+            data: {
+              roomId,
+              overIndex: spec.overIndex,
+              type: spec.type,
+              prompt: spec.prompt,
+              optionsJson: JSON.stringify(spec.options),
+              multiplier: spec.multiplier,
+              targetBatter: spec.targetBatter,
+              targetBowler: spec.targetBowler,
+              status: 'open',
+              triggerBallIndex: spec.triggerBallIndex,
+              opensAt: spec.opensAt,
+              locksAt: spec.locksAt,
+            },
+          });
+          created.push(toQuestionPublic(q));
+        } catch (err: unknown) {
+          // Ignore concurrent duplicate question creation for the same (roomId, overIndex, type)
+          const code = (err as { code?: string })?.code;
+          if (code !== 'P2002') throw err;
+        }
       }
       return created;
     });

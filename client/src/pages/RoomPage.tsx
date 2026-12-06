@@ -234,7 +234,15 @@ export function RoomPage() {
       const res = await api.startRoom(room.code, activeSession.token);
       applyRoomStarted(res.room);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to start game');
+      const msg = err instanceof Error ? err.message : 'Unable to start game';
+      if (msg.toLowerCase().includes('already started')) {
+        const latest = await api.getRoomState(room.code, activeSession.token).catch(() => null);
+        if (latest) {
+          applyRoomStarted(latest.room);
+          return;
+        }
+      }
+      setError(msg);
     } finally {
       setStarting(false);
     }
