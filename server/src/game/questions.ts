@@ -19,9 +19,9 @@ export interface GeneratedQuestionSpec {
 
 const OVER_TYPE_PAIRS: ReadonlyArray<[QuestionType, QuestionType]> = [
   ['NEXT_OVER_RUNS', 'BOUNDARY'],
+  ['BOUNDARY', 'WICKET'],
   ['WICKET', 'BATTER_RUNS'],
-  ['NEXT_OVER_RUNS', 'WICKET'],
-  ['BOUNDARY', 'BATTER_RUNS'],
+  ['BATTER_RUNS', 'NEXT_OVER_RUNS'],
 ];
 
 export function buildQuestionSpec(params: {
@@ -113,7 +113,7 @@ export function generateQuestionsForOver(params: {
     triggerBallIndex,
     opensAt,
     locksAt,
-    maxPerOver = 2,
+    maxPerOver = 1,
   } = params;
 
   if (inningsState.isMatchComplete) {

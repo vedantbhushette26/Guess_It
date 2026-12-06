@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { MIN_PLAYERS, ROOM_POOL_POINTS } from '@guess-it/shared';
+import { MIN_PLAYERS, ROOM_MILESTONES, ROOM_POOL_POINTS } from '@guess-it/shared';
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 import { Check, Copy, LogOut, Play, Share2, Trophy, Users } from 'lucide-react';
@@ -301,8 +301,14 @@ export function RoomPage() {
     );
   }
 
+  const milestoneLabel =
+    ROOM_MILESTONES.find((m) => m.id === room.milestone)?.label ?? room.milestone;
+
   const headerRight = (
     <div className="flex flex-wrap items-center gap-2.5">
+      <span className="rounded-xs border border-[#B6A58F] bg-[#E7DDCE] px-2.5 py-1 font-heading text-[11px] font-extrabold uppercase text-[#403631]">
+        {milestoneLabel}
+      </span>
       <span className="rounded-xs border border-[#B6A58F] bg-[#E7DDCE] px-2.5 py-1 font-mono-num text-xs font-bold text-[#403631]">
         Room {room.code}
       </span>

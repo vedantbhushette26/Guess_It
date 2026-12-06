@@ -12,6 +12,31 @@ export const QUESTION_MULTIPLIERS = {
   BATTER_RUNS: 2.0,
 } as const;
 
+export const ROOM_MILESTONES = [
+  {
+    id: 'POWERPLAY_SURGE',
+    label: 'Powerplay Surge (Overs 1–3)',
+    description: 'Focus on early-over runs, crisp boundaries, and opening spells.',
+  },
+  {
+    id: 'BOUNDARY_BLITZ',
+    label: 'Boundary Blitz (4s & 6s)',
+    description: 'Call big hits and high-scoring overs with your friends.',
+  },
+  {
+    id: 'WICKET_WATCH',
+    label: 'Wicket Watch (Breakthroughs)',
+    description: 'Predict bowling pressure, wickets, and tight overs.',
+  },
+  {
+    id: 'FULL_MATCH_RUN',
+    label: 'Full Match Marathon',
+    description: 'Play every single over from the first ball to the finish.',
+  },
+] as const;
+
+export type RoomMilestoneId = (typeof ROOM_MILESTONES)[number]['id'];
+
 export type MatchStatus = 'upcoming' | 'live' | 'completed';
 export type RoomStatus = 'waiting' | 'active' | 'completed';
 export type QuestionType = 'NEXT_OVER_RUNS' | 'BOUNDARY' | 'WICKET' | 'BATTER_RUNS';
@@ -150,6 +175,7 @@ export interface RoomStatePublic {
   code: string;
   matchId: string;
   matchTitle: string;
+  milestone: string;
   status: RoomStatus;
   hostId: string;
   poolPoints: number;

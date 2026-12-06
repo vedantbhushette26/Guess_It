@@ -12,6 +12,7 @@ model Room {
   code        String
   matchId     String
   matchTitle  String
+  milestone   String   @default("FULL_MATCH_RUN")
   status      String   @default("waiting") // waiting | active | completed
   poolPoints  Int      @default(2000)
   hostId      String?

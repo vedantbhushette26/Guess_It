@@ -66,7 +66,11 @@ export function createApiRouter(params: {
       if (!parsed.success) {
         throw new AppError(400, parsed.error.issues[0]?.message ?? 'Invalid room request');
       }
-      const result = await roomService.createRoom(parsed.data.matchId, parsed.data.hostName);
+      const result = await roomService.createRoom(
+        parsed.data.matchId,
+        parsed.data.hostName,
+        parsed.data.milestone
+      );
       res.status(201).json(result);
     } catch (err) {
       next(err);

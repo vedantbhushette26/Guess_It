@@ -31,7 +31,11 @@ describe('RoomService one-settlement-per-question guarantee', () => {
   });
 
   it('never settles a question or credits a player balance more than once', async () => {
-    const created = await roomService.createRoom('ind-pak-t20wc-2027', 'HostPlayer');
+    const created = await roomService.createRoom(
+      'ind-pak-t20wc-2027',
+      'HostPlayer',
+      'FULL_MATCH_RUN'
+    );
     createdRoomCode = created.code;
 
     const joined = await roomService.joinRoom(created.code, 'FriendOne');

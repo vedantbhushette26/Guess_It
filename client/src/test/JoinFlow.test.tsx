@@ -37,6 +37,7 @@ describe('JoinRoomPage flow', () => {
         code: '4829',
         matchId: 'ind-pak-t20wc-2027',
         matchTitle: 'India vs Pakistan, T20 World Cup 2027',
+        milestone: 'FULL_MATCH_RUN',
         status: 'waiting',
         hostId: 'p1',
         poolPoints: 2000,

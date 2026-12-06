@@ -122,7 +122,7 @@ export function toQuestionPublic(
 export class RoomService {
   constructor(private readonly feed: RecordedFeed) {}
 
-  async createRoom(matchId: string, hostName: string) {
+  async createRoom(matchId: string, hostName: string, milestone: string) {
     const match = this.feed.getMatch(matchId);
     if (!match) {
       throw new AppError(404, 'Match not found');
@@ -156,6 +156,7 @@ export class RoomService {
           code,
           matchId: match.id,
           matchTitle: match.title,
+          milestone,
           status: 'waiting',
           poolPoints: ROOM_POOL_POINTS,
         },
@@ -348,6 +349,7 @@ export class RoomService {
       code: room.code,
       matchId: room.matchId,
       matchTitle: room.matchTitle,
+      milestone: room.milestone,
       status: room.status as RoomStatus,
       hostId: room.hostId ?? room.players.find((p) => p.isHost)?.id ?? '',
       poolPoints: room.poolPoints,

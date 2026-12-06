@@ -79,10 +79,10 @@ describe('generateQuestionsForOver', () => {
       inningsState: state,
       triggerBallIndex: 0,
       opensAt: new Date(),
-      locksAt: new Date(Date.now() + 10000),
+      locksAt: new Date(Date.now() + 20000),
     });
-    expect(qs).toHaveLength(2);
-    expect(new Set(qs.map((q) => q.type)).size).toBe(2);
+    expect(qs).toHaveLength(1);
+    expect(qs[0].type).toBe('NEXT_OVER_RUNS');
 
     // Calling again with existing types produces 0 questions
     const dupes = generateQuestionsForOver({

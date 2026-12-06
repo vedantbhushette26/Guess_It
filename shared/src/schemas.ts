@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MAX_STAKE, MIN_STAKE } from './types.js';
+import { MAX_STAKE, MIN_STAKE, ROOM_MILESTONES } from './types.js';
 import { containsProfanity } from './profanity.js';
 
 export const displayNameSchema = z
@@ -26,9 +26,16 @@ export const matchIdSchema = z
   .min(1, 'Match ID is required')
   .max(80, 'Match ID is too long');
 
+const MILESTONE_IDS = ROOM_MILESTONES.map((m) => m.id) as [string, ...string[]];
+
+export const roomMilestoneSchema = z.enum(MILESTONE_IDS, {
+  errorMap: () => ({ message: 'Please select a milestone before creating a room' }),
+});
+
 export const createRoomSchema = z.object({
   matchId: matchIdSchema,
   hostName: displayNameSchema,
+  milestone: roomMilestoneSchema,
 });
 
 export const joinRoomSchema = z.object({

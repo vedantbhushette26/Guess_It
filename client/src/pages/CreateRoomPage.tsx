@@ -1,7 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { displayNameSchema, type MatchSummary } from '@guess-it/shared';
-import { ArrowLeft, Users } from 'lucide-react';
+import {
+  displayNameSchema,
+  ROOM_MILESTONES,
+  roomMilestoneSchema,
+  type MatchSummary,
+} from '@guess-it/shared';
+import { ArrowLeft, CheckCircle2, Flag, Users } from 'lucide-react';
 import { api } from '../lib/api';
 import { useGameStore } from '../store/useGameStore';
 import { Layout } from '../components/Layout';
@@ -16,6 +21,7 @@ export function CreateRoomPage() {
 
   const [match, setMatch] = useState<MatchSummary | null>(null);
   const [hostName, setHostName] = useState('');
+  const [milestone, setMilestone] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,15 +37,21 @@ export function CreateRoomPage() {
     if (!id) return;
     setError(null);
 
-    const parsed = displayNameSchema.safeParse(hostName);
-    if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? 'Invalid display name');
+    const milestoneParsed = roomMilestoneSchema.safeParse(milestone);
+    if (!milestoneParsed.success) {
+      setError('Please choose a milestone before creating a room');
+      return;
+    }
+
+    const nameParsed = displayNameSchema.safeParse(hostName);
+    if (!nameParsed.success) {
+      setError(nameParsed.error.issues[0]?.message ?? 'Invalid display name');
       return;
     }
 
     setSubmitting(true);
     try {
-      const res = await api.createRoom(id, parsed.data);
+      const res = await api.createRoom(id, nameParsed.data, milestoneParsed.data);
       setSession({
         code: res.code,
         token: res.token,
@@ -58,7 +70,7 @@ export function CreateRoomPage() {
 
   return (
     <Layout>
-      <div className="mx-auto max-w-md">
+      <div className="mx-auto max-w-lg">
         <Link
           to={id ? `/matches/${id}` : '/matches'}
           className="inline-flex items-center gap-1.5 font-heading text-xs font-extrabold uppercase tracking-wider text-[#6B5B50] hover:text-[#403631] transition mb-4"
@@ -87,19 +99,69 @@ export function CreateRoomPage() {
               </p>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+              {/* Required Milestone Picker */}
+              <div>
+                <span className="flex items-center gap-1.5 font-heading text-xs font-extrabold uppercase tracking-wider text-[#403631] mb-2">
+                  <Flag className="h-3.5 w-3.5" />
+                  1. Choose a room milestone <span className="text-[#9E3328]">*</span>
+                </span>
+                <div className="grid gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Room milestone">
+                  {ROOM_MILESTONES.map((item) => {
+                    const selected = milestone === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => {
+                          setMilestone(item.id);
+                          setError(null);
+                        }}
+                        className={`rounded-xs border p-3 text-left transition cursor-pointer ${
+                          selected
+                            ? 'border-2 border-dotted border-[#F8F3EA] bg-[#403631] text-[#F8F3EA] shadow-sm'
+                            : 'border-[#B6A58F] bg-[#FBF8F3] text-[#403A36] hover:bg-[#E7DDCE]'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-heading text-xs font-extrabold uppercase tracking-wide">
+                            {item.label}
+                          </span>
+                          {selected && (
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E7DDCE]" />
+                          )}
+                        </div>
+                        <p
+                          className={`mt-1 text-[11px] leading-snug ${
+                            selected ? 'text-[#E7DDCE]' : 'text-[#6B5B50]'
+                          }`}
+                        >
+                          {item.description}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+                {!milestone && (
+                  <p className="mt-1.5 text-[11px] font-semibold text-[#7A231B]">
+                    Select a milestone to unlock room creation.
+                  </p>
+                )}
+              </div>
+
               <div>
                 <label
                   htmlFor="host-name"
                   className="block font-heading text-xs font-extrabold uppercase tracking-wider text-[#403631] mb-2"
                 >
-                  Your display name
+                  2. Your display name
                 </label>
                 <input
                   id="host-name"
                   type="text"
                   maxLength={16}
-                  autoFocus
                   placeholder="e.g. CaptainVirat"
                   value={hostName}
                   onChange={(e) => setHostName(e.target.value)}
@@ -124,7 +186,7 @@ export function CreateRoomPage() {
                 variant="primary"
                 shape="rect"
                 stars
-                disabled={submitting}
+                disabled={!milestone || submitting}
                 className="w-full"
               >
                 {submitting ? 'Creating room...' : 'Generate 4-digit room code'}
